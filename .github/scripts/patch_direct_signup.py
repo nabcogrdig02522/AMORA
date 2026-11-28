@@ -7,7 +7,7 @@ app_import = "import 'app_shell.dart';"
 if app_import not in auth:
     if supabase_import not in auth:
         raise SystemExit("Supabase import not found; refusing auth patch.")
-    auth = auth.replace(supabase_import, supabase_import + "\\n" + app_import, 1)
+    auth = auth.replace(supabase_import, supabase_import + "\n" + app_import, 1)
 
 old_signup = r"""        await auth.signUp(
           email: email.text.trim(),
