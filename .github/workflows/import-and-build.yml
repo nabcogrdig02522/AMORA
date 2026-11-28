@@ -5,6 +5,7 @@ on:
       - "AMORA_Final_Release_Candidate_Fixed.zip"
       - "AMORA_Litgo_Integration_Sprint3.zip"
       - ".github/workflows/import-and-build.yml"
+      - ".github/scripts/patch_direct_signup.py"
   workflow_dispatch:
 
 permissions:
