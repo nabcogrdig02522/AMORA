@@ -1,4 +1,4 @@
-name: Build AMORA Android and iOS QA apps
+name: Build AMORA Android and iOS QA apps # direct-signup import fix
 on:
   push:
     paths:
