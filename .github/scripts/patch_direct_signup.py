@@ -3,7 +3,7 @@ from pathlib import Path
 p = Path("lib/screens/auth_screen.dart")
 s = p.read_text()
 import_line = "import 'package:supabase_flutter/supabase_flutter.dart';"
-app_import = "import 'screens/app_shell.dart';"
+app_import = "import 'app_shell.dart';"
 
 if app_import not in s:
     if import_line not in s:
