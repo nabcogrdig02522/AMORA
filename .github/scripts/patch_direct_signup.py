@@ -15,7 +15,7 @@ old = r"""        await auth.signUp(
           password: password.text,
           data: {
             'display_name': displayName.text.trim(),
-            'date_of_birth': '\${dob.year.toString().padLeft(4, '0')}-\${dob.month.toString().padLeft(2, '0')}-\${dob.day.toString().padLeft(2, '0')}',
+            'date_of_birth': '${dob.year.toString().padLeft(4, '0')}-${dob.month.toString().padLeft(2, '0')}-${dob.day.toString().padLeft(2, '0')}',
             'gender': 'Prefer to discuss',
           },
         );
@@ -26,8 +26,8 @@ new = r"""        final response = await auth.signUp(
           email: email.text.trim(),
           password: password.text,
           data: {
-            'display_name': '\${displayName.text.trim()}',
-            'date_of_birth': '\${dob.year.toString().padLeft(4, '0')}-\${dob.month.toString().padLeft(2, '0')}-\${dob.day.toString().padLeft(2, '0')}',
+            'display_name': displayName.text.trim(),
+            'date_of_birth': '${dob.year.toString().padLeft(4, '0')}-${dob.month.toString().padLeft(2, '0')}-${dob.day.toString().padLeft(2, '0')}',
             'gender': 'Prefer to discuss',
           },
         );
