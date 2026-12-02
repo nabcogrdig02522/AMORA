@@ -35,9 +35,8 @@ jobs:
           unzip -q "$SOURCE_ARCHIVE" -d /tmp/amora-import
           cp -a /tmp/amora-import/AMORA_Final_Release_Candidate/. .
           rm -rf /tmp/amora-import
-          # Re-apply latest repository UI after importing the Sprint 3 feature archive.
+          # Keep the latest Discovery UI while preserving Sprint 3 navigation and feature tabs.
           git show HEAD:lib/screens/discovery_screen.dart > lib/screens/discovery_screen.dart
-          git show HEAD:lib/screens/app_shell.dart > lib/screens/app_shell.dart
           python3 .github/scripts/patch_direct_signup.py
           echo "--- AUTH SOURCE FOR REGISTRATION PATCH REVIEW ---"
           sed -n '1,240p' lib/screens/auth_screen.dart
@@ -219,6 +218,8 @@ jobs:
           unzip -q "$SOURCE_ARCHIVE" -d /tmp/amora-import
           cp -a /tmp/amora-import/AMORA_Final_Release_Candidate/. .
           rm -rf /tmp/amora-import
+          # Keep the latest Discovery UI while preserving Sprint 3 navigation and feature tabs.
+          git show HEAD:lib/screens/discovery_screen.dart > lib/screens/discovery_screen.dart
           python3 .github/scripts/patch_direct_signup.py
           echo "Building source archive: $SOURCE_ARCHIVE"
           if [ "$SOURCE_ARCHIVE" = "AMORA_Litgo_Integration_Sprint3.zip" ]; then
