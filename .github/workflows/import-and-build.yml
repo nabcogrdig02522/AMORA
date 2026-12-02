@@ -139,6 +139,19 @@ jobs:
           PY
           dart format lib/screens/gift_economy_screen.dart
 
+      - name: Pin iOS video plugin to pre-Swift-migration release
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('pubspec.yaml')
+          s = p.read_text()
+          if 'dependency_overrides:' in s:
+              raise SystemExit('Unexpected existing dependency_overrides; review before changing.')
+          s += '\n# Keep the iOS AVFoundation implementation compatible with the hosted Xcode toolchain.\ndependency_overrides:\n  video_player_avfoundation: 2.9.7\n'
+          p.write_text(s)
+          PY
+
       - name: Install dependencies and run checks
         run: |
           flutter pub get
@@ -316,6 +329,19 @@ jobs:
           p.write_text(updated)
           PY
           dart format lib/screens/gift_economy_screen.dart
+
+      - name: Pin iOS video plugin to pre-Swift-migration release
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path('pubspec.yaml')
+          s = p.read_text()
+          if 'dependency_overrides:' in s:
+              raise SystemExit('Unexpected existing dependency_overrides; review before changing.')
+          s += '\n# Keep the iOS AVFoundation implementation compatible with the hosted Xcode toolchain.\ndependency_overrides:\n  video_player_avfoundation: 2.9.7\n'
+          p.write_text(s)
+          PY
 
       - name: Install dependencies and analyze
         run: |
